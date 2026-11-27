@@ -240,10 +240,10 @@ const DOCS=[
  ['iess','Certificado de cumplimiento de obligaciones patronales (IESS)','todos',true],
  ['banco','Certificado bancario','todos',false],
  ['financieros','Estados financieros del último año','todos',false],
- ['certificaciones','Certificaciones técnicas o de calidad','',true],
- ['seguridad','Permisos y documentos de seguridad industrial','',true],
- ['referencias','Cartas de referencia comercial','',false],
- ['catalogo','Catálogo o presentación de la empresa','',false]];
+ ['certificaciones','Certificaciones técnicas o de calidad','todos',true],
+ ['seguridad','Permisos y documentos de seguridad industrial','todos',true],
+ ['referencias','Cartas de referencia comercial','todos',false],
+ ['catalogo','Catálogo o presentación de la empresa','todos',false]];
 // Tablas tipo Excel: [clave, título columna, tipo, opciones]
 const GRIDS={
  personal:{el:'g_personal',min:1,cols:[['nombre','Nombre completo','text'],['cargo','Cargo o perfil','text'],['licencia','Licencia o certificación','text'],['anios','Años exp.','number']]},
@@ -349,7 +349,7 @@ function renderDocs(){
    <div><b>${esc(d[1])}<span class="pill ${isReq(d)?'r':'o'}">${isReq(d)?'Obligatorio':'Opcional'}</span></b>
    ${files[d[0]]?`<span class="ok">✓ ${esc(files[d[0]].name)}</span>`:'<small>Sin archivo</small>'}</div>
    <div><input type="file" accept=".pdf,.jpg,.jpeg,.png" data-doc="${d[0]}" aria-label="${esc(d[1])}">
-   ${d[3]?`<label style="margin-top:6px;font-weight:500">Vence<input type="date" data-vence="${d[0]}" value="${esc(vences[d[0]]||'')}"></label>`:''}</div></div>`).join('');
+   ${d[3]?`<label style="margin-top:6px;font-weight:500">Vence <span class="req">*</span><input type="date" data-vence="${d[0]}" value="${esc(vences[d[0]]||'')}"></label>`:''}</div></div>`).join('');
 }
 
 /* ---------- Carta de aceptación y firma ---------- */
@@ -406,7 +406,8 @@ function validate(s){
     if(f1.length||f2.length){msg('Responda: '+[...f1,...f2].join(' · '),'err');return false}
     if(!String(gar.equipos_meses??'').trim()&&!String(gar.instalacion_meses??'').trim()){msg('Indique al menos un plazo de garantía (equipos o instalación).','err');return false}
   }
-  if(s===4){const falt=DOCS.filter(d=>isReq(d)&&!files[d[0]]).map(d=>d[1]);if(falt.length){msg('Faltan documentos obligatorios: '+falt.join('; ')+'.','err');return false}}
+  if(s===4){const falt=DOCS.filter(d=>isReq(d)&&!files[d[0]]).map(d=>d[1]);if(falt.length){msg('Faltan documentos obligatorios: '+falt.join('; ')+'.','err');return false}
+    const sinV=DOCS.filter(d=>d[3]&&files[d[0]]&&!vences[d[0]]).map(d=>d[1]);if(sinV.length){msg('Indique la fecha de vencimiento de: '+sinV.join('; ')+'.','err');return false}}
   if(s===5){
     if(!$('acepta_condiciones').checked||!$('acepta_clausula_penal').checked){msg('Debe aceptar la declaración y la cláusula penal.','err');return false}
     if(!firma){msg('Suba la carta de aceptación firmada electrónicamente.','err');return false}
