@@ -17,6 +17,11 @@
 body{margin:0;background:#f3f4f2;color:var(--ink);font:15.5px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 .top{background:var(--ink);color:#fff;padding:10px max(3vw,14px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .top .logo{background:#fff;border-radius:6px;padding:4px 8px;display:flex}.top img{height:36px}
+@keyframes panelLogoEnter{from{transform:translateY(5px) scale(.96);opacity:.65}to{transform:none;opacity:1}}
+.top .logo img{animation:panelLogoEnter .7s ease-out both;transition:scale .2s ease}
+@media(hover:hover){.top .logo:hover img{scale:1.04}}
+@media(prefers-reduced-motion:reduce){.top .logo img{animation:none;transition:none}.top .logo:hover img{scale:1}}
+
 .top h1{font:700 20px "Chakra Petch",sans-serif;margin:0;flex:1}
 .top .who{font-size:13px;color:#cfd0d2}
 .btn{min-height:42px;padding:8px 16px;border:2px solid var(--ink);background:var(--ink);color:#fff;font:700 15px Archivo;border-radius:6px;cursor:pointer;white-space:nowrap}
